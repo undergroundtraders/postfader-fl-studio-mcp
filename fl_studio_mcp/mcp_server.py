@@ -116,6 +116,17 @@ from .edits import (
     set_playlist_track,
     set_transport,
 )
+from .hard_dance import (
+    HardDanceInputError,
+    HardDanceSection,
+    HardPart,
+    HardSection,
+    HardSectionSpec,
+    HardStyle,
+    HardTrackExport,
+    compose_hard_section as generate_hard_section,
+    export_hard_track,
+)
 from .music_analysis import (
     AudioMusicAnalysis,
     MelodyTranscription,
@@ -400,7 +411,8 @@ FL's Add menu; match exact menu names and use write mode like any setter.
 
 Notes: piano_roll_read_notes inspects existing notes before composing around
 them. compose_* tools generate parts offline; compose_export_midi writes a
-checked Type-1 MIDI file. Piano Roll writing needs one setup: piano_roll_setup
+checked Type-1 MIDI file. For hardstyle, rawstyle or hard techno prefer
+compose_hard_section and compose_export_hard_track over compose_drums. Piano Roll writing needs one setup: piano_roll_setup
 action=prepare, the user runs Postfader Apply once in FL, then action=confirm.
 Missing receipts mean an unknown outcome, not permission to retry. Step edits
 use the latest digest from channel_get_steps.
@@ -562,6 +574,7 @@ async def _run_with_refusals(invoke):
     except (
         BridgeCommandError,
         EditRefusal,
+        HardDanceInputError,
         IncompatibleFLStudio,
         ReadOnlyViolation,
         SoundSelectionAuthorizationError,
@@ -2859,6 +2872,111 @@ async def compose_drums(
         swing=swing,
         tempo_bpm=tempo_bpm,
         drum_map=drum_map,
+    )
+
+
+HardStyleArg = Annotated[
+    HardStyle,
+    Field(description="hardstyle_techno blends pitched kicks, rumble and lead; hardstyle uses reverse bass; rawstyle adds screeches; hard_techno drops the lead."),
+]
+HardScaleArg = Annotated[
+    str, Field(description="Seven-note scale such as natural_minor, harmonic_minor, or phrygian.")
+]
+HardProgressionArg = Annotated[
+    list[str] | None,
+    Field(default=None, min_length=1, max_length=64, description="Roman-numeral chords, one per bar, looped; omit for the style's own."),
+]
+KickSampleRootArg = Annotated[
+    str, Field(description="Key the kick sample was recorded in, so its notes can be tuned to the track.")
+]
+HardTempoArg = Annotated[
+    float | None,
+    Field(default=None, ge=10.0, le=522.0, description="BPM; omit for the style default (150, or 155 for rawstyle)."),
+]
+
+
+@mcp.tool(
+    name="compose_hard_section",
+    annotations=LOCAL_READ_ONLY.model_copy(update={"title": "Compose a hardstyle or techno section"}),
+)
+async def compose_hard_section(
+    style: HardStyleArg = "hardstyle_techno",
+    section: Annotated[HardSection, Field(description="Which part of the track to write.")] = "drop",
+    bars: Annotated[int, Field(ge=1, le=64, description="Section length in bars; short loops keep results small.")] = 4,
+    root: RootArg = "F",
+    collection: HardScaleArg = "natural_minor",
+    progression: HardProgressionArg = None,
+    parts: Annotated[
+        list[HardPart] | None,
+        Field(default=None, min_length=1, max_length=9, description="Return only these parts; omit for all."),
+    ] = None,
+    kick_sample_root: KickSampleRootArg = "C",
+    seed: SeedArg = 0,
+    tempo_bpm: HardTempoArg = None,
+) -> HardDanceSection:
+    """Generate one hardstyle, rawstyle, or hard-techno section as separate parts, without touching FL.
+
+    Deterministic for a given seed; sections with the same seed share one hook.
+    Each part has notes for its own channel: pass them to
+    piano_roll_write_notes. One-shot parts use MIDI 60, and the kick is
+    transposed from there to follow the harmony. For a whole track, use
+    compose_export_hard_track."""
+    return await _mix(
+        generate_hard_section,
+        style=style,
+        section=section,
+        bars=bars,
+        root=root,
+        collection=collection,
+        progression=progression,
+        parts=parts,
+        kick_sample_root=kick_sample_root,
+        seed=seed,
+        tempo_bpm=tempo_bpm,
+    )
+
+
+@mcp.tool(
+    name="compose_export_hard_track",
+    annotations=FILE_MUTATING.model_copy(update={"title": "Export a hardstyle or techno track"}),
+)
+async def compose_export_hard_track(
+    path: Annotated[
+        str, Field(description="Absolute .mid or .midi output path whose folder already exists.")
+    ],
+    style: HardStyleArg = "hardstyle_techno",
+    arrangement: Annotated[
+        list[HardSectionSpec] | None,
+        Field(default=None, min_length=1, max_length=64, description="Sections in order, up to 256 bars in total; omit for a 104-bar two-drop arrangement."),
+    ] = None,
+    root: RootArg = "F",
+    collection: HardScaleArg = "natural_minor",
+    progression: HardProgressionArg = None,
+    kick_sample_root: KickSampleRootArg = "C",
+    seed: SeedArg = 0,
+    tempo_bpm: HardTempoArg = None,
+    overwrite: Annotated[
+        bool, Field(description="Allow atomic replacement of an existing file.")
+    ] = False,
+) -> HardTrackExport:
+    """Write a full hardstyle, rawstyle, or hard-techno arrangement to one MIDI file.
+
+    Writes a local file only; the FL project is unchanged. Each part is its own
+    MIDI track, and the file is re-opened and verified. Returns section start
+    bars and a sound hint per part instead of the notes. The user imports the
+    file into FL and assigns sounds."""
+    return await _mix(
+        export_hard_track,
+        path,
+        style=style,
+        arrangement=arrangement,
+        root=root,
+        collection=collection,
+        progression=progression,
+        kick_sample_root=kick_sample_root,
+        seed=seed,
+        tempo_bpm=tempo_bpm,
+        overwrite=overwrite,
     )
 
 

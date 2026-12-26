@@ -438,7 +438,7 @@ def compose_chord_progression(
             )
     return _apply_sound_profile(
         make_sequence(
-            name="Chord progression " + "-".join(progression),
+            name=("Chord progression " + "-".join(progression))[:128],
             generator="chord_progression",
             notes=notes,
             tempo_bpm=tempo_bpm,

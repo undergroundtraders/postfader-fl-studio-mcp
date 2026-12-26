@@ -987,6 +987,7 @@ class ReadOnlyInspectorTests(unittest.TestCase):
             "compose_melody",
             "compose_bassline",
             "compose_drums",
+            "compose_hard_section",
         }
         write_tools = {
             "project_step_history",
@@ -1028,7 +1029,7 @@ class ReadOnlyInspectorTests(unittest.TestCase):
             "review_record_feedback",
             "sound_record_feedback",
         }
-        file_mutating_tools = {"compose_export_midi", "review_export_delivery"}
+        file_mutating_tools = {"compose_export_midi", "compose_export_hard_track", "review_export_delivery"}
         local_destructive_tools = {"sound_reset_history", "review_delete"}
         audition_tools = {"channel_play_note"}
         mode_tools = {"session_set_write_mode"}
@@ -1048,7 +1049,7 @@ class ReadOnlyInspectorTests(unittest.TestCase):
         )
         self.assertEqual(sum(len(group) for group in groups), len(set().union(*groups)))
         self.assertEqual(names, set().union(*groups))
-        self.assertEqual(len(names), 85)
+        self.assertEqual(len(names), 87)
         # Every name is <area>_<verb>[_<object>] over a fixed set of areas.
         areas = (
             "session_", "project_", "transport_", "mixer_", "channel_", "pattern_",

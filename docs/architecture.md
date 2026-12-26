@@ -1,7 +1,7 @@
 # Architecture
 
 PostFader is a local stdio MCP server connected to an FL Studio MIDI
-controller script. The current surface contains 85 tools and 8 resources
+controller script. The current surface contains 87 tools and 8 resources
 (see the [tool reference](tools.md)). It is organized as a verified control kernel, a production-workflow layer, and
 an optional creative layer rather than one undifferentiated raw API catalog.
 

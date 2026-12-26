@@ -1,8 +1,8 @@
 # Tool-surface evaluation
 
-> V12 inventory: 85 tools and 8 resources, checked against the SDK listing.
+> V12 inventory: 87 tools and 8 resources, checked against the SDK listing.
 
-PostFader V12 exposes 85 MCP tools and 8 live resources. This document is a
+PostFader V12 exposes 87 MCP tools and 8 live resources. This document is a
 maintainer and early-user playbook for collecting real compatibility evidence
 about that surface. It does not propose an immediate redesign, tool removal,
 profile rollout, telemetry, or a silent change to the default surface.
@@ -15,7 +15,7 @@ count from a model transcript alone.
 
 ## Current surface to evaluate
 
-The current contract groups the 85 tools as follows. Every tool name follows
+The current contract groups the 87 tools as follows. Every tool name follows
 `<area>_<verb>[_<object>]`, and the groups match the
 [tool reference](tools.md):
 
@@ -31,13 +31,13 @@ The current contract groups the 85 tools as follows. Every tool name follows
 | Effect processing | 2 | A reviewed `processing_plan` before `processing_apply`. |
 | Sound Selection | 7 | Palette planning and variations, application, feedback, and local history. |
 | Audio analysis | 7 | Exported files only: measurement, diagnosis, reference comparison, masking, tempo and key, transcription, and recent bounces. |
-| Composition and MIDI | 5 | Offline note generation and Type-1 MIDI export. |
+| Composition and MIDI | 7 | Offline note generation and Type-1 MIDI export. |
 | Piano Roll | 4 | The setup handshake and dispatch-only note evidence. |
 | Production Runs | 7 | On-demand operation schemas, validation, execution, resumption, and retained runs. |
 | Creation Review and delivery | 11 | Review evidence and views, one bounded revision, and delivery export. |
 | Saved-project rendering | 3 | Saved `.flp` renders as background jobs. |
 
-By SDK annotation, 47 tools are read-only, 24 are destructive and not
+By SDK annotation, 48 tools are read-only, 25 are destructive and not
 idempotent, 12 are neither read-only nor destructive, and 2 (session write
 mode and the confirmed Sound Selection history reset) are destructive but
 idempotent; 21 tools can change the open project. These labels are evaluation
@@ -207,7 +207,7 @@ does not support resources, or failed to start the server. Attach the output of
 an explicit tool-listing check only after removing paths, environment values,
 and private metadata.
 
-The expected V12 values are 85 tools and 8 resources. A client
+The expected V12 values are 87 tools and 8 resources. A client
 showing fewer is not evidence that the repository should silently change its
 default surface. Escalate client limits or MCP SDK compatibility separately.
 
@@ -358,7 +358,7 @@ schemas, or client-specific documentation instead.
 ## What this guide does not claim
 
 - It does not claim that every model will choose the ideal tool.
-- It does not claim that a client exposing all 85 tools can fit them into every
+- It does not claim that a client exposing all 87 tools can fit them into every
   model context window, although V12 advertises compact input and output
   schemas to make that far more likely.
 - It does not claim that tool selection proves a live FL Studio mutation,

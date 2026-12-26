@@ -70,6 +70,7 @@ SAFE_TESTS = (
     "tests/test_edits.py",
     "tests/test_mixing.py",
     "tests/test_creative.py",
+    "tests/test_hard_dance.py",
     "tests/test_piano_roll.py",
     "tests/test_saved_project_render.py",
     "tests/test_plugin_loading.py",

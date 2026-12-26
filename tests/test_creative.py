@@ -183,6 +183,9 @@ class CreativeTests(unittest.TestCase):
         self.assertGreater(drums.note_count, 40)
         self.assertIn("General MIDI", drums.warnings[0])
 
+    def test_longest_allowed_progression_still_fits_the_sequence_name(self) -> None:
+        self.assertEqual(compose_chord_progression(["VII"] * 64).note_count, 192)
+
     def test_typed_drum_map_retargets_roles_without_general_midi_warning(self) -> None:
         drum_map = self._drum_map("kick", "snare", "closed_hat", "open_hat")
         first = compose_drums(style="house", bars=2, seed=11, drum_map=drum_map)

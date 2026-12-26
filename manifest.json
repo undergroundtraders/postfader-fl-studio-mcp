@@ -286,6 +286,14 @@
       "description": "Generate kick, snare, and hat patterns in a style, without touching FL."
     },
     {
+      "name": "compose_hard_section",
+      "description": "Generate one hardstyle, rawstyle, or hard-techno section as separate parts, without touching FL."
+    },
+    {
+      "name": "compose_export_hard_track",
+      "description": "Write a full hardstyle, rawstyle, or hard-techno arrangement to one MIDI file."
+    },
+    {
       "name": "compose_export_midi",
       "description": "Write note sequences to a standard Type-1 MIDI file and verify it."
     },

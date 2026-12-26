@@ -1,6 +1,6 @@
 # Tool and command reference
 
-PostFader V12 (12.0.3) exposes 85 MCP tools and 8 MCP resources; the
+PostFader V12 (12.0.3) exposes 87 MCP tools and 8 MCP resources; the
 [tool reference](tools.md) lists them by task, and the
 [V12 release notes](releases/v12.0.0.md) map every earlier tool name to its
 replacement. The MCP layer is the supported public interface; the bridge
@@ -687,6 +687,8 @@ references (`review_session`, `evaluation_report`, `finding`, `feedback_lock`,
 | `compose_melody` | Generate a seed-reproducible bounded melody with register, contour, and density controls. |
 | `compose_bassline` | Generate roots, eighths, octaves, or walking bass against Roman harmony. |
 | `compose_drums` | Generate GM-mapped house, hip-hop, trap, pop, or drum-and-bass notes. |
+| `compose_hard_section` | Generate one hardstyle, rawstyle, or hard-techno section with a tuned kick, bass, hats, lead, and other parts as separate sequences. |
+| `compose_export_hard_track` | Write a sectioned hard-dance arrangement as a verified Type-1 MIDI file, one track per part. Existing files require `overwrite=true`. |
 | `compose_export_midi` | Atomically write a standard Type-1 MIDI file, reopen it, parse it, and verify header, digest, tracks, and note events. Existing files require `overwrite=true`. |
 | `audio_estimate_tempo_and_key` | Estimate periodic tempo with half/double-time candidates and rank global major/minor keys. |
 | `audio_transcribe_melody` | Extract a reviewable, optionally beat-quantized note sequence from one isolated monophonic source. |

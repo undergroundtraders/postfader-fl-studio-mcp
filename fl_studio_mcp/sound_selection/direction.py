@@ -101,6 +101,16 @@ _PROFILES = (
         "Try analog-style bass, broad synth chords and a focused lead; keep low notes centered.",
     ),
     _Profile(
+        "hardstyle", "Hardstyle / hard techno",
+        ("hardstyle techno", "hardstyle", "hard style", "rawstyle", "raw hardstyle", "hard techno"),
+        (_role("drums", "drums", "percussive", "aggressive"),
+         _role("primary_bass", "bass", "mono", "distorted"),
+         _role("main_lead", "lead", "bright", "wide"),
+         _role("texture", "texture", "metallic", required=False)),
+        "Start with a four-beat tuned kick and keep the bass in the gaps between kicks; contrast it with a kickless breakdown.",
+        "Try a distorted mono low end under a wide detuned lead; reserve screeches or metallic stabs for the drop.",
+    ),
+    _Profile(
         "techno", "Techno", ("techno",),
         (_role("drums", "drums", "percussive", "dry"),
          _role("primary_bass", "bass", "mono", "dark"),
@@ -155,6 +165,9 @@ def _matches(text: str) -> tuple[_Profile, ...]:
     # Deep house includes the word house; keep the specific profile only.
     if any(profile.profile_id == "deep_house" for _, profile in matches):
         matches = [(size, profile) for size, profile in matches if profile.profile_id != "house"]
+    # Likewise "hardstyle techno" and "hard techno" name one profile, not a blend.
+    if any(profile.profile_id == "hardstyle" for _, profile in matches):
+        matches = [(size, profile) for size, profile in matches if profile.profile_id != "techno"]
     return tuple(profile for _, profile in matches)
 
 

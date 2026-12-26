@@ -13,7 +13,7 @@ if something here is out of date.
 
 | | PostFader | [karl-andres/fl-studio-mcp](https://github.com/karl-andres/fl-studio-mcp) | [rosasynthesiz/flstudio-mcp](https://github.com/rosasynthesiz/flstudio-mcp) | [calvinw/fl-studio-mcp](https://github.com/calvinw/fl-studio-mcp) |
 | --- | --- | --- | --- | --- |
-| Tools | 85, plus 8 resources | 52 | 67, plus 6 resources | 4 |
+| Tools | 87, plus 8 resources | 52 | 67, plus 6 resources | 4 |
 | Windows | ✅ | ✅ | ✅ | Partial |
 | macOS | ✅ | ✅ | ✅ | ✅ |
 | FL Studio | 2026 (26.1.3+) | 20.7+ | 2025+ | Not stated |

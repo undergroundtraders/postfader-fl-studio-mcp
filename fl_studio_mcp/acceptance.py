@@ -631,6 +631,7 @@ def read_acceptance_arguments(
             "seed": 20,
         },
         "compose_drums": {"style": "house", "bars": 4, "seed": 20},
+        "compose_hard_section": {"section": "drop", "bars": 1, "seed": 20},
     }
 
 
